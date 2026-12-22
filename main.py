@@ -1,5 +1,5 @@
 
 
 import streamlit as st
-st.title("두근두근 급식실")
-st.write("오늘 우리 학교 점심")
+st.tiltle("희진의 첫 웹앱")
+sr.write("살고싶어")
