@@ -398,3 +398,35 @@
 
 </body>
 </html>
+
+const starButton = document.getElementById("starButton");
+
+starButton.addEventListener("click", () => {
+  const rect = starButton.getBoundingClientRect();
+
+  const symbols = ["✨", "⭐", "🌟", "💫", "✦"];
+
+  for (let i = 0; i < 18; i++) {
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    sparkle.style.left = `${rect.left + rect.width / 2}px`;
+    sparkle.style.top = `${rect.top + rect.height / 2}px`;
+
+    sparkle.style.setProperty("--x", `${Math.random() * 180 - 90}px`);
+    sparkle.style.setProperty("--y", `${Math.random() * 180 - 90}px`);
+
+    document.body.appendChild(sparkle);
+
+    sparkle.addEventListener("animationend", () => {
+      sparkle.remove();
+    });
+  }
+
+  starButton.classList.remove("star-active");
+  void starButton.offsetWidth;
+  starButton.classList.add("star-active");
+});
